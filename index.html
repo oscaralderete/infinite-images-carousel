@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>WPE - Infinite Linkable Images Carousel</title>
+		<link rel="stylesheet" href="css/styles.css" />
+		<script
+			src="https://unpkg.com/alpinejs@3.14.9/dist/cdn.min.js"
+			defer
+		></script>
+		<script src="dist/wpe-images-carousel.min.js" defer></script>
+
+		<style>
+			/* custom web elements styling */
+			.yellow {
+				--wpe-bg-color: #d3d82d;
+				--wpe-margin-bottom: 2em;
+				--wpe-lateral-shadow-width: 150px;
+			}
+
+			.cars {
+				--wpe-lateral-shadow-width: 0;
+				--wpe-bg-color: #747d84;
+				--wpe-box-shadow: 0 0 1em #333;
+				--wpe-margin-top: 40px;
+				--wpe-margin-bottom: 40px;
+			}
+		</style>
+	</head>
+	<body x-data="app">
+		<main>
+			<!-- intro -->
+			<section class="container">
+				<h1>
+					Custom Web Element:<br />Infinite Linkable Images Carousel
+				</h1>
+
+				<p>
+					A new
+					<a
+						href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+						target="_blank"
+						><i>custom web element</i></a
+					>
+					to get an <b>infinite linkable images carousel</b> with zero
+					code but at same time fully configurable.
+					<b class="highlight"
+						>Forget image resizing, cropping, scaling or image
+						normalization, you can use distinct sizes + types
+						images</b
+					>, besides you can modify the code as much as you need.
+				</p>
+
+				<p>
+					In
+					<a href="https://wpe.oscaralderete.com" target="_blank"
+						>WPE</a
+					>
+					we were looking for a basic infinite carousel to display our
+					skills:
+					<a href="https://wpe.oscaralderete.com/planes/#skills"
+						>https://wpe.oscaralderete.com/planes/#skills</a
+					>, most of them require normalize images but because we had
+					no time to waste in those tasks I decided to code a basic
+					infinite carousel, a one that accepts different sizes
+					images. Moreover, I added to this version the functionality
+					to add links to the images in a way you can get a more
+					useful carousel.
+				</p>
+
+				<p>
+					<span class="highlight"
+						>There are many libraries that currently give the same
+						effect but, I insist,
+						<b
+							>they require all your slides/images have the same
+							size</b
+						></span
+					>, also most of those libraries provide a lot of
+					functionalities like navigation, bullets, and more. If
+					you're searching an
+					<b class="highlight"
+						>ultralight basic linkable images carousel (2.22 kB │
+						gzip: 1.06 kB)</b
+					>
+					this one is for you. If you're looking for a full features
+					slider I have to recommend
+					<a href="https://swiperjs.com/" target="_blank">Swiper</a>.
+				</p>
+
+				<p>
+					This custom web element
+					<span class="highlight"
+						>CSS was taken from:
+						<b
+							><a
+								href="https://codepen.io/studiojvla/details/qVbQqW"
+								target="_blank"
+								>Jack Oliver's Infinite Autoplay Carousel</a
+							></b
+						></span
+					>, with slightly modifications to make it dynamic and
+					configurable. I wrote all the JS code to give support for
+					different width/height images then packed it as a
+					<a
+						href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+						target="_blank"
+						>custom element</a
+					>.
+				</p>
+			</section>
+
+			<!-- how to use -->
+			<section class="container">
+				<ol>
+					<li>
+						<pre>
+						<code>
+&lt;script src="/path/to/wpe-images-carousel.min.js" defer&gt;&lt;/style&gt;
+						</code>
+						</pre>
+					</li>
+					<li>
+						<pre>
+						<code>
+&lt;wpe-images-carousel
+	data-speed="40"
+	data-height="360"
+	data-padding="50"
+	class="<span class="detail">my-carousel</span>"
+&gt;
+	<span class="comment">&lt;!--
+		data-speed: in seconds (10 default)
+		data-height: in pixels (120 default)
+		data-padding: gap between images, top/bottom padding, in pixels (10 default)
+	--&gt;</span>
+	&lt;img
+		src="https://www.topgear.com/sites/default/files/2025/08/VA6DDB~1.jpg"
+		data-href="https://wpe.oscaralderete.com/blog/sincronizar-de-odoo-con-magento-24"
+		data-target="_blank"
+		alt="Awesome car (always use attribute it's useful for people with visual impairments)"
+	/&gt;
+	&lt;img
+		src="https://static.tirerack.com/content/dam/tires/bridgestone/bs_potenza_re070r_rft_full.jpg"
+		data-href="https://wpe.oscaralderete.com/blog/renovamos-nuestro-sitio-web"
+		data-target="_self"
+		alt="Nice tires for your awesome car (always use a descriptive ALT attribute it's useful for people with visual impairments)"
+	/&gt;
+	<span class="comment">...</span>
+&lt;/wpe-images-carousel&gt;
+						</code>
+						</pre>
+					</li>
+					<li>
+						<pre>
+						<code>
+&lt;style&gt;
+	<span class="comment">/* CSS properties you can re-set, below their default values */</span>
+	<span class="detail">.my-carousel</span> {
+		--wpe-bg-color: white;
+		--wpe-margin-top: 0;
+		--wpe-margin-bottom: 0;
+		--wpe-box-shadow: 0 10px 0px -5px rgba(0, 0, 0, 0.125);
+		--wpe-lateral-shadow-width: 200px;
+	}
+&lt;/style&gt;
+						</code>
+						</pre>
+					</li>
+				</ol>
+			</section>
+
+			<!-- first example -->
+			<section class="container">
+				<h2>Example 1</h2>
+
+				<div class="example">
+					<wpe-images-carousel
+						class="yellow"
+						data-speed="20"
+						data-height="260"
+						data-padding="20"
+					>
+						<img
+							src="https://oscaralderete.com/img/OA.png"
+							data-href="https://oscaralderete.com"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BMTg5NzY0MzA2MV5BMl5BanBnXkFtZTYwNDc3NTc2._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BMTg5NzY0MzA2MV5BMl5BanBnXkFtZTYwNDc3NTc2._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BMTUzNTc3MTU3M15BMl5BanBnXkFtZTcwMzIxNTc3NA@@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BMTUzNTc3MTU3M15BMl5BanBnXkFtZTcwMzIxNTc3NA@@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BMjIyMDc5NjU2Nl5BMl5BanBnXkFtZTcwNDIwNDAzMw@@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BMjIyMDc5NjU2Nl5BMl5BanBnXkFtZTcwNDIwNDAzMw@@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BMjA5NDQyMjc2NF5BMl5BanBnXkFtZTcwMjg5ODcyMw@@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BMjA5NDQyMjc2NF5BMl5BanBnXkFtZTcwMjg5ODcyMw@@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BMzMwMTAwODczN15BMl5BanBnXkFtZTgwMDk2NDA4MTE@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BMzMwMTAwODczN15BMl5BanBnXkFtZTgwMDk2NDA4MTE@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BMTRiOWQ0ZTgtODY3NS00ZmFjLWEwZTgtNzhmZDkzNzcyN2QyXkEyXkFqcGc@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BMTRiOWQ0ZTgtODY3NS00ZmFjLWEwZTgtNzhmZDkzNzcyN2QyXkEyXkFqcGc@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BMmIzZWVlYjctMTVlZS00YjQ5LWI4ZWUtMDU3OGYxODQxN2NjXkEyXkFqcGc@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BMmIzZWVlYjctMTVlZS00YjQ5LWI4ZWUtMDU3OGYxODQxN2NjXkEyXkFqcGc@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BMTZlMmExYWEtNTcxMy00NjFmLWEzNTAtZThiMGQ0OGQ4ODZlXkEyXkFqcGc@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BMTZlMmExYWEtNTcxMy00NjFmLWEzNTAtZThiMGQ0OGQ4ODZlXkEyXkFqcGc@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BNTljYTIwMTgtYzU0OS00NzFiLTliYjMtNGY1MDI1MDA2MGUzXkEyXkFqcGc@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BNTljYTIwMTgtYzU0OS00NzFiLTliYjMtNGY1MDI1MDA2MGUzXkEyXkFqcGc@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BNjA2OTQ4OTYtMTI5OS00YjE4LWExNTgtM2QyZDZlYWJiNjJhXkEyXkFqcGc@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BNjA2OTQ4OTYtMTI5OS00YjE4LWExNTgtM2QyZDZlYWJiNjJhXkEyXkFqcGc@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BZmIzYWY2MzEtMTJjYy00NzcwLTk1MWUtZWU1MGJmNWQxMTJkXkEyXkFqcGc@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BZmIzYWY2MzEtMTJjYy00NzcwLTk1MWUtZWU1MGJmNWQxMTJkXkEyXkFqcGc@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BMTM4NjQ1Mzk3M15BMl5BanBnXkFtZTgwODc5NTA2MDE@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BMTM4NjQ1Mzk3M15BMl5BanBnXkFtZTgwODc5NTA2MDE@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BYjhjMTAxNjAtMjIwNy00MGY2LTkwZjUtMzZlYjk1MTY4MDk5XkEyXkFqcGc@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BYjhjMTAxNjAtMjIwNy00MGY2LTkwZjUtMzZlYjk1MTY4MDk5XkEyXkFqcGc@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/M/MV5BYTU5ODU2NTYtN2QyZi00NjZjLTkwODEtNzQ1Yzg5NTg3NTE3XkEyXkFqcGc@._V1_.jpg"
+							data-href="https://m.media-amazon.com/images/M/MV5BYTU5ODU2NTYtN2QyZi00NjZjLTkwODEtNzQ1Yzg5NTg3NTE3XkEyXkFqcGc@._V1_.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 1 with different width and/or height"
+						/>
+					</wpe-images-carousel>
+				</div>
+
+				<div class="action">
+					<button @click="openModal(0)">Show code</button>
+					<button @click="openModal(3)">Show style</button>
+				</div>
+			</section>
+
+			<!-- second example -->
+			<section>
+				<h2>Example 2</h2>
+
+				<div class="example">
+					<wpe-images-carousel
+						data-speed="40"
+						data-height="360"
+						data-padding="50"
+						class="cars"
+					>
+						<img
+							src="https://oscaralderete.com/img/OA.png"
+							data-href="https://oscaralderete.com"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://www.topgear.com/sites/default/files/2025/08/VA6DDB~1.jpg"
+							data-href="https://www.topgear.com/sites/default/files/2025/08/VA6DDB~1.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://static.tirerack.com/content/dam/tires/bridgestone/bs_potenza_re070r_rft_full.jpg"
+							data-href="https://static.tirerack.com/content/dam/tires/bridgestone/bs_potenza_re070r_rft_full.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://www.topgear.com/sites/default/files/2025/08/03_Acura%20RSX%20Prototype_Passenger%20Front.jpg"
+							data-href="https://www.topgear.com/sites/default/files/2025/08/03_Acura%20RSX%20Prototype_Passenger%20Front.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://static.tirerack.com/content/dam/wheels/bbs/bbs_chr_brl_full.jpg"
+							data-href="https://static.tirerack.com/content/dam/wheels/bbs/bbs_chr_brl_full.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://www.topgear.com/sites/default/files/2025/08/F-26%20Showroom%20Photoshoot_8.jpg"
+							data-href="https://www.topgear.com/sites/default/files/2025/08/F-26%20Showroom%20Photoshoot_8.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://static.tirerack.com/content/dam/tires/firestone/fs_destination_mt2_full.jpg?imwidth=1320&impolicy=tow-pdp-main"
+							data-href="https://static.tirerack.com/content/dam/tires/firestone/fs_destination_mt2_full.jpg?imwidth=1320&impolicy=tow-pdp-main"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://www.topgear.com/sites/default/files/news-listicle/image/barchetta_3i4-front_hr.jpg"
+							data-href="https://www.topgear.com/sites/default/files/news-listicle/image/barchetta_3i4-front_hr.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://static.tirerack.com/content/dam/wheels/tsw/tsw_sebring_sm_full.jpg"
+							data-href="https://static.tirerack.com/content/dam/wheels/tsw/tsw_sebring_sm_full.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://www.topgear.com/sites/default/files/2025/06/01_new_enyaq_rs_race_fadddc0e.jpg"
+							data-href="https://www.topgear.com/sites/default/files/2025/06/01_new_enyaq_rs_race_fadddc0e.jpg"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+						<img
+							src="https://www.tirerack.com/content/dam/tirerack/desktop/homepage/BFG.Mud_Terrain_TA_KM2_87QR8KM2RWL_MethodRacing.Fat_Five_Black_1.png"
+							data-href="https://www.tirerack.com/content/dam/tirerack/desktop/homepage/BFG.Mud_Terrain_TA_KM2_87QR8KM2RWL_MethodRacing.Fat_Five_Black_1.png"
+							data-target="_blank"
+							alt="Foo image for carousel 2 with different width and/or height"
+						/>
+					</wpe-images-carousel>
+				</div>
+
+				<div class="action">
+					<button @click="openModal(1)">Show code</button>
+					<button @click="openModal(4)">Show style</button>
+				</div>
+			</section>
+
+			<!-- third example -->
+			<section class="container">
+				<h2>Example 3: default</h2>
+
+				<div class="example">
+					<wpe-images-carousel>
+						<img
+							src="https://oscaralderete.com/img/OA.png"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/61n0lmxP5-L._AC_SX522_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/71oxodntIWL._AC_SL1500_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/71VV0kyOKCL._AC_SX522_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/61Hy3YDM-eL._AC_SL1500_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/61xk4XNRktL._AC_SL1500_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/61Lm-VW7yYL._AC_SL1500_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/61S6wApz0ML._AC_SL1500_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/71p3rrQy0GL._AC_SL1500_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/61YbN9tT88L._AC_SL1010_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/51Y7roWLPsL._AC_SL1500_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+						<img
+							src="https://m.media-amazon.com/images/I/71ToIi6LBSL._AC_SL1500_.jpg"
+							alt="Foo image for carousel 3 with different width and/or height"
+						/>
+					</wpe-images-carousel>
+				</div>
+
+				<p>&nbsp;</p>
+
+				<div class="action">
+					<button @click="openModal(2)">Show code</button>
+				</div>
+			</section>
+		</main>
+
+		<template x-if="show">
+			<section class="modal" id="modal">
+				<div>
+					<pre><code id="source-code"></code></pre>
+					<footer>
+						<button @click="show = false">close</button>
+					</footer>
+				</div>
+			</section>
+		</template>
+
+		<template class="template">
+			<img
+				src="https://m.media-amazon.com/images/M/MV5BMTUzNTc3MTU3M15BMl5BanBnXkFtZTcwMzIxNTc3NA@@._V1_.jpg"
+				data-href="https://m.media-amazon.com/images/M/MV5BMTUzNTc3MTU3M15BMl5BanBnXkFtZTcwMzIxNTc3NA@@._V1_.jpg"
+				data-target="_blank"
+				alt="Image source for this example: imdb.com"
+			/>
+		</template>
+
+		<template class="template">
+			<img
+				src="https://www.topgear.com/sites/default/files/2025/08/F-26%20Showroom%20Photoshoot_8.jpg"
+				data-href="https://www.topgear.com/sites/default/files/2025/08/F-26%20Showroom%20Photoshoot_8.jpg"
+				data-target="_blank"
+				alt="Image source for this example: topgear.com"
+			/>
+		</template>
+
+		<template class="template">
+			<img
+				src="https://m.media-amazon.com/images/I/61YbN9tT88L._AC_SL1010_.jpg"
+				alt="Image source for this example: amazon.com"
+			/>
+		</template>
+
+		<template class="example template">
+			<style>
+				.yellow {
+					--wpe-bg-color: #d3d82d;
+					--wpe-margin-bottom: 2em;
+					--wpe-lateral-shadow-width: 150px;
+				}
+			</style>
+		</template>
+
+		<template class="example template">
+			<style>
+				.cars {
+					--wpe-lateral-shadow-width: 0;
+					--wpe-bg-color: #747d84;
+					--wpe-box-shadow: 0 0 1em #333;
+					--wpe-margin-top: 40px;
+					--wpe-margin-bottom: 40px;
+				}
+			</style>
+		</template>
+
+		<script src="js/scripts.js"></script>
+	</body>
+</html>
